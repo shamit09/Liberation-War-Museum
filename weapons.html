@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Weapons Collection | Liberation War Museum</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Navbar -->
+  <header>
+    <nav class="navbar">
+      <div class="logo">Liberation War Museum</div>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="gallery.html">Gallery</a></li>
+        <li><a href="tour.html">Virtual Tour</a></li>
+        <li><a href="ticket.html">Ticketing</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="donation.html" class="donate-btn">Donate</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero category-hero" style="background-image: url('images/weapons-bg.jpg');">
+    <div class="hero-text">
+      <h1>Weapons Collection</h1>
+      <p>Explore the arms used during the Liberation War</p>
+    </div>
+  </section>
+
+  <!-- Artifact Grid -->
+  <section class="artifacts">
+    <h2>Existing Artifacts</h2>
+    <div class="artifact-grid">
+      <div class="artifact-card">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/8/8e/G3P3_7.62_MM_Rifle_1971_Bangladesh_Liberation_War_Arms.jpg  " alt="Artifact">
+        <h3>Rifle</h3>
+        <p>Used by freedom fighters in 1971.</p>
+      </div>
+      <div class="artifact-card">
+        <img src="https://m.media-amazon.com/images/I/61aNEQ913AL._AC_SL1500_.jpg" alt="Artifact">
+        <h3>Sword</h3>
+        <p>A symbol of courage and resistance.</p>
+      </div>
+      <div class="artifact-card">
+        <img src="https://cdn.bdnews24.com/bdnews24/media/bdnews24-english/2022-08/1f24b86e-408b-4c27-8be7-e97a34f43485/21_august_grenade_attack_10102018_0006.JPG" alt="Artifact">
+        <h3>Hand Grenade</h3>
+        <p>Improvised and used in battlefields.</p>
+      </div>
+    </div>
+
+    <!-- Add Artifact Button -->
+    <div class="add-artifact-btn">
+      <button id="openModal" class="btn">+ Add New Artifact</button>
+    </div>
+  </section>
+
+  <!-- Popup Modal -->
+  <div id="artifactModal" class="modal">
+    <div class="modal-content">
+      <span class="close" id="closeModal">&times;</span>
+      <h2>Add New Artifact</h2>
+      <form action="#" method="post" enctype="multipart/form-data">
+        <label for="title">Artifact Title:</label>
+        <input type="text" id="title" name="title" required>
+
+        <label for="description">Description:</label>
+        <textarea id="description" name="description" rows="4" required></textarea>
+
+        <label for="image">Upload Image:</label>
+        <input type="file" id="image" name="image" accept="image/*" required>
+
+        <button type="submit" class="btn">Submit</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <p>&copy; 2025 Liberation War Museum | All Rights Reserved</p>
+  </footer>
+
+  <!-- Script for modal -->
+  <script>
+    const modal = document.getElementById("artifactModal");
+    const openBtn = document.getElementById("openModal");
+    const closeBtn = document.getElementById("closeModal");
+
+    openBtn.onclick = () => { modal.style.display = "block"; }
+    closeBtn.onclick = () => { modal.style.display = "none"; }
+    window.onclick = (e) => { if (e.target === modal) modal.style.display = "none"; }
+  </script>
+</body>
+</html>

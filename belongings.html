@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Personal Belongings | Liberation War Museum</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Navbar -->
+  <header>
+    <nav class="navbar">
+      <div class="logo">Liberation War Museum</div>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="gallery.html">Gallery</a></li>
+        <li><a href="tour.html">Virtual Tour</a></li>
+        <li><a href="ticket.html">Ticketing</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="donation.html" class="donate-btn">Donate</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero category-hero" style="background-image: url('images/belongings-bg.jpg');">
+    <div class="hero-text">
+      <h1>Personal Belongings</h1>
+      <p>Discover items carried by freedom fighters and civilians</p>
+    </div>
+  </section>
+
+  <!-- Artifact Grid -->
+  <section class="artifacts">
+    <h2>Existing Artifacts</h2>
+    <div class="artifact-grid">
+      <div class="artifact-card">
+        <img src="https://m.media-amazon.com/images/I/81NeHAI9tdL._UF894,1000_QL80_.jpg" alt="Artifact">
+        <h3>Diary</h3>
+        <p>A fighter’s personal diary with notes of the war.</p>
+      </div>
+      <div class="artifact-card">
+        <img src="https://i.ytimg.com/vi/2697UHtP010/hq720.jpg?sqp=-oaymwEhCK4FEIIDSFryq4qpAxMIARUAAAAAGAElAADIQj0AgKJD&rs=AOn4CLA0F8209RuZXBrSVWSjM7oKV7SKpw" alt="Artifact">
+        <h3>Watch</h3>
+        <p>A wristwatch worn during the battles.</p>
+      </div>
+      <div class="artifact-card">
+        <img src="https://c8.alamy.com/comp/2B02PNF/the-mukti-bahini-bengali-liberation-army-was-the-guerrilla-and-regular-armed-forces-of-bangladesh-during-the-1971-liberation-war-against-pakistan-it-comprised-defecting-bengali-regiments-from-the-pakistani-military-paramilitary-and-police-as-well-as-thousands-of-bengali-civilians-particularly-students-and-political-activists-its-members-are-known-in-bangladesh-as-freedom-fighters-2B02PNF.jpg" alt="Artifact">
+        <h3>Clothing</h3>
+        <p>Uniform preserved from the liberation struggle.</p>
+      </div>
+    </div>
+
+    <!-- Add Artifact Button -->
+    <div class="add-artifact-btn">
+      <button id="openModal" class="btn">+ Add New Belonging</button>
+    </div>
+  </section>
+
+  <!-- Popup Modal -->
+  <div id="artifactModal" class="modal">
+    <div class="modal-content">
+      <span class="close" id="closeModal">&times;</span>
+      <h2>Add New Belonging</h2>
+      <form action="#" method="post" enctype="multipart/form-data">
+        <label for="title">Item Title:</label>
+        <input type="text" id="title" name="title" required>
+
+        <label for="description">Description:</label>
+        <textarea id="description" name="description" rows="4" required></textarea>
+
+        <label for="image">Upload Image:</label>
+        <input type="file" id="image" name="image" accept="image/*" required>
+
+        <button type="submit" class="btn">Submit</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <p>&copy; 2025 Liberation War Museum | All Rights Reserved</p>
+  </footer>
+
+  <!-- Script for modal -->
+  <script>
+    const modal = document.getElementById("artifactModal");
+    const openBtn = document.getElementById("openModal");
+    const closeBtn = document.getElementById("closeModal");
+
+    openBtn.onclick = () => { modal.style.display = "block"; }
+    closeBtn.onclick = () => { modal.style.display = "none"; }
+    window.onclick = (e) => { if (e.target === modal) modal.style.display = "none"; }
+  </script>
+</body>
+</html>

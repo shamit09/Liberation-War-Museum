@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ticketing | Liberation War Museum</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Navbar -->
+  <header>
+    <nav class="navbar">
+      <div class="logo">Liberation War Museum</div>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="gallery.html">Gallery</a></li>
+        <li><a href="tour.html">Virtual Tour</a></li>
+        <li><a href="ticket.html" class="active">Ticketing</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="donation.html" class="donate-btn">Donate</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero tour-hero" style="background-image: url('https://wmit-pages-prod.s3.amazonaws.com/wp-content/uploads/sites/234/2022/05/16220000/GPT1-4.jpeg');">
+    <div class="hero-text">
+      <h1>Book Your Tickets</h1>
+      <p>Secure your visit and join special programs at the Liberation War Museum</p>
+    </div>
+  </section>
+
+  <!-- Programs / Events -->
+<section class="ticket-events">
+  <h2>Upcoming Programs & Events</h2>
+  <div class="events-grid">
+    <!-- Event 1 -->
+    <div class="event-card">
+      <img src="https://media.istockphoto.com/id/538358346/photo/pupils-and-teacher-on-school-field-trip-to-museum.jpg?s=612x612&w=0&k=20&c=_Qf78xQ8Ce_Oyb9_CFJt5NEXIvl3kvhz1CILxSvOG1g=" alt="Date Tour" class="event-date">
+      <div class="countdown" data-date="2025-09-15"></div>
+      <h3>Guided Museum Tour</h3>
+      <p>Experience a guided walkthrough of all floors and exhibitions.</p>
+    </div>
+
+    <!-- Event 2 -->
+    <div class="event-card">
+      <img src="https://images.stockcake.com/public/b/7/7/b777ca12-0005-42cb-a62b-18f1ef45fe8c_large/art-history-lecture-stockcake.jpg" alt="Date Lecture" class="event-date">
+      <div class="countdown" data-date="2025-09-20"></div>
+      <h3>History Lecture Series</h3>
+      <p>Engage with experts sharing stories from the Liberation War.</p>
+    </div>
+
+    <!-- Event 3 -->
+    <div class="event-card">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQqUkHUHymgIsOVIOjvitUSJRZfS2W9Clms-A&s=10" alt="Date Documentary" class="event-date">
+      <div class="countdown" data-date="2025-09-25"></div>
+      <h3>Documentary Screening</h3>
+      <p>Watch historical documentaries in our immersive theater.</p>
+    </div>
+
+    <!-- Event 4 -->
+    <div class="event-card">
+      <img src="https://www.unicef.org/bangladesh/sites/unicef.org.bangladesh/files/styles/two_column/public/UNI407820.jpg.webp?itok=gn5BsYtP" alt="Date Workshop" class="event-date">
+      <div class="countdown" data-date="2025-10-02"></div>
+      <h3>Children's Workshop</h3>
+      <p>Interactive activities teaching young visitors about history.</p>
+    </div>
+
+    <!-- Event 5 -->
+    <div class="event-card">
+      <img src="https://www.oakridge.in/wp-content/uploads/2023/01/RKGD5348.jpg" alt="Date Exhibition" class="event-date">
+      <div class="countdown" data-date="2025-10-10"></div>
+      <h3>Commemorative Exhibitions</h3>
+      <p>Special exhibits on important milestones and heroes.</p>
+    </div>
+  </div>
+</section>
+
+  <!-- Booking Form -->
+  <section class="ticket-booking">
+    <h2>Book Your Tickets</h2>
+    <form id="ticketForm">
+      <div class="form-group">
+        <label for="name">Full Name</label>
+        <input type="text" id="name" name="name" placeholder="Your full name" required>
+      </div>
+      <div class="form-group">
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email" placeholder="you@example.com" required>
+      </div>
+      <div class="form-group">
+        <label for="program">Select Program/Event</label>
+        <select id="program" name="program" required>
+          <option value="">--Select--</option>
+          <option value="Guided Tour">Guided Museum Tour</option>
+          <option value="Lecture">History Lecture Series</option>
+          <option value="Documentary">Documentary Screening</option>
+          <option value="Workshop">Children's Workshop</option>
+          <option value="Exhibition">Commemorative Exhibitions</option>
+          <option value="Cultural">Cultural Programs</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="tickets">Number of Tickets</label>
+        <input type="number" id="tickets" name="tickets" min="1" max="10" value="1" required>
+      </div>
+      <div class="form-group">
+        <label for="payment">Payment Method</label>
+        <select id="payment" name="payment" required>
+          <option value="">--Select--</option>
+          <option value="Credit Card">Credit Card</option>
+          <option value="Bkash">Bkash</option>
+          <option value="Cash">Cash at Counter</option>
+        </select>
+      </div>
+      <button type="submit" class="btn">Buy Now</button>
+    </form>
+    <a href="index.html" class="btn" style="margin-top:20px;">⬅ Back to Home</a>
+  </section>
+
+  <footer>
+    <p>&copy; 2025 Liberation War Museum | All Rights Reserved</p>
+  </footer>
+
+  <!-- JS for form confirmation -->
+  <script>
+    document.getElementById('ticketForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const name = document.getElementById('name').value;
+      const program = document.getElementById('program').value;
+      const tickets = document.getElementById('tickets').value;
+      alert(`Thank you, ${name}! Your booking for ${tickets} ticket(s) to "${program}" has been confirmed.`);
+      this.reset();
+    });
+  </script>
+</body>
+</html>
+
+<script>
+  function updateCountdown() {
+    const countdowns = document.querySelectorAll('.countdown');
+    const now = new Date();
+
+    countdowns.forEach(cd => {
+      const eventDate = new Date(cd.getAttribute('data-date'));
+      const timeDiff = eventDate - now;
+
+      if (timeDiff > 0) {
+        const days = Math.floor(timeDiff / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((timeDiff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+        const minutes = Math.floor((timeDiff % (1000 * 60 * 60)) / (1000 * 60));
+
+        cd.textContent = `${days}d ${hours}h ${minutes}m left`;
+      } else if (timeDiff > -60000) { // less than a minute passed
+        cd.textContent = "Today!";
+      } else {
+        cd.textContent = "Event passed";
+      }
+    });
+  }
+
+  updateCountdown();
+  setInterval(updateCountdown, 60000); // Update every minute
+</script>
